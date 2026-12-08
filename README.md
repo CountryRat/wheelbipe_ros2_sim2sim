@@ -1,3 +1,37 @@
+# WheelBipe ROS 2 Sim2Sim / Sim2Real & WL 6-DoF MuJoCo Verification Suite
+
+> 本仓库基于 [SCUTRobotLab/wheelbipe_ros2_sim2sim](https://github.com/scutrobotlab/wheelbipe_ros2_sim2sim) 扩展，**零改动保留原版 V14 ROS 2 部署代码**，新增独立的 6-DoF 轮足 (`wl`) **MuJoCo 3.5.0 + ONNX Runtime 跨引擎 Sim2Sim 评测套件 [`wl_sim2sim/`](wl_sim2sim/README.md)**，与训练主仓 [CountryRat/wheel-legged-vmc-isaaclab](https://github.com/CountryRat/wheel-legged-vmc-isaaclab) 配套使用。
+
+---
+
+## WL 6-DoF 独立 MuJoCo + ONNX Runtime Sim2Sim 套件 (`wl_sim2sim/`)
+
+### 关键对齐与验证精度（Isaac Lab ↔ MuJoCo 3.5.0，160 帧逐帧离线校验）
+
+| 对齐项 | 最大误差 |
+| --- | --- |
+| 整机总质量（URDF → MJCF） | `2.69e-7 kg` |
+| 默认位姿左右轮心相对位置 | `1.01e-6 m` |
+| 共享地形 hfield（Warp 网格采样 vs `mj_ray`） | `3.92e-7 m` |
+| 27D 本体观测 / 135D 5 帧历史 | `5.96e-7` |
+| ONNX Runtime vs PyTorch 策略输出（HIM / DreamWaQ） | `1.01e-6 .. 1.55e-6` |
+| 200 Hz VMC / Joint-PD 6 轴输出力矩 | `5.72e-6 .. 1.91e-5 Nm` |
+
+### 核心验证成果一览
+
+- **Step 4A 消融复现**：在 MuJoCo 12 组共享粗糙地形与 `+50 / ±80 / +100 / +120 N` 侧推压测中，完整复现 DreamWaQ 修复前原地画圈与 `+50 N` `0/3` 倒地，以及修复后 `+5.02 m` 直行（`max|dy|=0.10 m`、`1.7°`）与 `+120 N` 侧推 `3/3`（恢复 `0.28 s`）。
+- **Step 4D 冰面鲁棒性验证**：实测将 `μ = 0.20 / 0.25 / 0.30` 低摩擦冰面由 `0/3` 提升至 `3/3`（稳跑 `5.23–5.32 m`），且未见 `±6.5 cm` 离散方块障碍、下台阶、20% 陡坡、`30 ms` 动作延迟与 `+120 N` 侧推保持稳定。
+
+![Step 4 Showcase Storyboard](wl_sim2sim/docs_assets/step4_final_showcase_preview.jpg)
+
+![Step 4D Friction DR Summary](wl_sim2sim/docs_assets/step4d_friction_dr_summary.png)
+
+详细模块说明与一键运行命令见 [`wl_sim2sim/README.md`](wl_sim2sim/README.md)。
+
+---
+
+## 原版上游说明（WheelBipe V14 ROS 2 Sim2Sim / Sim2Real）
+
 # WheelBipe ROS 2 Sim2Sim / Sim2Real
 
 26 赛季轮腿步兵强化学习的 ROS 2 / `ros2_control` 策略部署框架。仓库提供一条可直接运行的 normal-only 链路：读取机器人状态，构造 35 维观测，通过 ONNX Runtime 在 CPU 上推理 6 维动作，并通过统一的 `ros2_control` 接口驱动 MuJoCo 或真机硬件。
