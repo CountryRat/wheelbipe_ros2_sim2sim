@@ -1,0 +1,5 @@
+# Generated MJCF with local paths, exported reference binaries, and evaluation videos/plots
+assets/
+ref_data/
+results/
+__pycache__/
