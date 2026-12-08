@@ -91,5 +91,5 @@ python -m wl_sim2sim.make_step4_showcase
 
 ## 致谢与上游代码说明
 
-- 本仓库 fork 自 [SCUTRobotLab/wheelbipe_ros2_sim2sim](https://github.com/scutrobotlab/wheelbipe_ros2_sim2sim)（MIT），原版 V14 的 ROS 2 / `ros2_control` 真机部署框架（`src/`、`scripts/`、`DEPLOY.md`、`PARAMETERS.md`）完整保留未作修改；
+- 本仓库 fork 自 [SCUTRobotLab/wheelbipe_ros2_sim2sim](https://github.com/scutrobotlab/wheelbipe_ros2_sim2sim)（MIT），原版 V14 的 ROS 2 / `ros2_control` 真机部署框架完整归档保留在 [`upstream_v14_ros2/`](upstream_v14_ros2/)；
 - 新增的 6-DoF WL 独立 MuJoCo 验证套件全部位于 `wl_sim2sim/`（BSD-3-Clause）。
