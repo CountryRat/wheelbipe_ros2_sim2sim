@@ -1,0 +1,9 @@
+# Standalone MuJoCo + ONNX Runtime Sim2Sim verification dependencies (Python 3.11)
+#   pip install -r wl_sim2sim/requirements.txt
+mujoco==3.5.0
+onnxruntime==1.20.0
+numpy>=1.24,<2.3
+opencv-python>=4.8
+imageio>=2.31
+imageio-ffmpeg>=0.4.9
+matplotlib>=3.7
